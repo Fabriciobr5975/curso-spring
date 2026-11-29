@@ -1,4 +1,4 @@
-package dio.marketplace.ticketing.application;
+package dio.marketplace.ticketing.domain;
 
 public class SeatAlreadyReservedException extends RuntimeException {
     public SeatAlreadyReservedException() {

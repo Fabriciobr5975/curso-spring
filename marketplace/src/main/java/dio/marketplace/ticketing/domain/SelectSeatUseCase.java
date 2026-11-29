@@ -1,10 +1,5 @@
-package dio.marketplace.ticketing.application;
+package dio.marketplace.ticketing.domain;
 
-import dio.marketplace.ticketing.domain.CustomerId;
-import dio.marketplace.ticketing.domain.EventId;
-import dio.marketplace.ticketing.domain.EventRepository;
-import dio.marketplace.ticketing.domain.SeatId;
-import dio.marketplace.ticketing.domain.SeatNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -25,5 +20,7 @@ public class SelectSeatUseCase {
         if(!lock) {
             throw new SeatAlreadyReservedException();
         }
+
+        // Order, Payment, ...
     }
 }

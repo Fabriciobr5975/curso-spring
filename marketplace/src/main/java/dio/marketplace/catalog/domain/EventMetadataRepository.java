@@ -1,4 +1,7 @@
 package dio.marketplace.catalog.domain;
 
-public class EventMetadataRepository {
+import java.util.Optional;
+
+public interface EventMetadataRepository {
+    Optional<EventMetadata> findById(EventId id);
 }

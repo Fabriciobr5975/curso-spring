@@ -6,5 +6,4 @@ import java.util.UUID;
 public interface CustomerRepository {
     Customer save(Customer customer);
     List<Customer> findAll();
-    Customer findById(UUID id);
 }

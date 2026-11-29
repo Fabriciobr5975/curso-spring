@@ -1,4 +1,4 @@
 package dio.marketplace.catalog.domain;
 
-public class SeatId {
+public record SeatId(String seatNumber) {
 }

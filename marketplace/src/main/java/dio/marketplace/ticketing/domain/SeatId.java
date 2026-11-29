@@ -1,4 +1,9 @@
 package dio.marketplace.ticketing.domain;
 
-public class SeatId {
+import org.springframework.util.Assert;
+
+public record SeatId(String id) {
+    public SeatId {
+        Assert.notNull(id, "id must not be null");
+    }
 }
