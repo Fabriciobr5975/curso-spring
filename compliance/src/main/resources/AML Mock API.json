@@ -1,0 +1,94 @@
+{
+  "uuid": "0f35289b-2c3d-4d7d-b9cd-6f4ad6135af2",
+  "lastMigration": 33,
+  "name": "AML Mock API",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3002,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "4d7662c6-009b-4f9d-891c-9404ebec506b",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "ami/v1/screening/:registrationNumber",
+      "responses": [
+        {
+          "uuid": "3426afae-6094-4f6a-8336-a87bc2a81965",
+          "body": "{\"{{!-- riskLevel --}}\\r\\n{{setVar 'riskLevel' (oneOf (array 'LOW' 'MEDIUM' 'HIGH'))}}\\r\\n{{!-- score --}}\\r\\n{{#if (eq (getVar 'riskLevel') 'LOW')}}\\r\\n  {{setVar 'score' (faker 'number.int' min=0 max=30)}}\\r\\n{{else if (eq (getVar 'riskLevel') 'MEDIUM')}}\\r\\n  {{setVar 'score' (faker 'number.int' min=31 max=60)}}\\r\\n{{else}}\\r\\n  {{setVar 'score' (faker 'number.int' min=61 max=100)}}\\r\\n{{/if}}\\r\\n{{!-- isPepUser --}}\\r\\n{{#if (eq (getVar 'riskLevel') 'HIGH')}}\\r\\n  {{setVar 'isPepUser' true}}\\r\\n{{/if}}\\r\\n{{#if (eq (getVar 'riskLevel') 'MEDIUM')}}\\r\\n  {{setVar 'isPepUser' (boolean)}}\\r\\n{{/if}}\\r\\n{{#if (eq (getVar 'riskLevel') 'LOW')}}\\r\\n  {{setVar 'isPepUser' false}}\\r\\n{{/if}}\\r\\n{{!-- AML flags base --}}\\r\\n{{setVar 'amlFlags' (array \\r\\n  'SANCTIONS_MATCH'\\r\\n  'ADVERSE_MEDIA'\\r\\n  'HIGH_RISK_COUNTRY'\\r\\n  'SUSPICIOUS_ACTIVITY'\\r\\n  'STRUCTURING'\\r\\n  'HIGH_VALUE_EXPECTED'\\r\\n)}}\\r\\n{{#if (eq (getVar 'riskLevel') 'HIGH')}}\\r\\n  {{setVar 'flagCount' (faker 'number.int' min=1 max=5)}}\\r\\n{{else if (eq (getVar 'riskLevel') 'MEDIUM')}}\\r\\n  {{setVar 'flagCount' (faker 'number.int' min=1 max=3)}}\\r\\n{{else}}\\r\\n  {{setVar 'flagCount' (faker 'number.int' min=0 max=1)}}\\r\\n{{/if}}\\r\\n{{setVar 'selectedFlags' (slice (getVar 'amlFlags') 0 (getVar 'flagCount'))}}\\r\\n{{#if (getVar 'isPepUser')}}\\r\\n  {{setVar 'selectedFlags' (concat (getVar 'selectedFlags') (array 'PEP_ASSOCIATED'))}}\\r\\n{{/if}}\\r\\n{\\r\\n  \\\"riskLevel\\\": \\\"{{getVar 'riskLevel'}}\\\",\\r\\n  \\\"riskScore\\\": {{getVar 'score'}},\\r\\n  \\\"flags\\\": {{{someOf (getVar 'selectedFlags') 5 5 true}}},\\r\\n  \\\"pep\\\": {\\r\\n    \\\"isPep\\\": {{getVar 'isPepUser'}},\\r\\n    \\\"occurrences\\\": [\\r\\n      {{#if (getVar 'isPepUser')}}\\r\\n        {{#repeat (faker 'number.int' min=1 max=3)}}\\r\\n        {\\r\\n          \\\"personName\\\": \\\"{{faker 'person.fullName'}}\\\",\\r\\n          \\\"position\\\": \\\"{{faker 'person.jobTitle'}}\\\"\\r\\n        }{{#unless @last}},{{/unless}}\\r\\n        {{/repeat}}\\r\\n      {{/if}}\\r\\n    ]\\r\\n  }\\r\\n}\\r\\n\",\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "4d7662c6-009b-4f9d-891c-9404ebec506b"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}
